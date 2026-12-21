@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "humanizer-academic-pro"
+version = "3.0.0rc1"
+description = "Local, advisory review of Arabic and English academic writing: language, APA 7, statistical consistency, research integrity and author voice."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
+authors = [{ name = "Yousef Al Mamari" }]
+maintainers = [{ name = "Yousef Al Mamari" }]
+keywords = ["arabic", "academic-writing", "apa7", "editing", "research-integrity", "statcheck", "nlp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Natural Language :: Arabic",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+dev = ["ruff>=0.6"]
+
+[project.scripts]
+hap = "humanizer_academic.cli:main"
+humanizer-academic = "humanizer_academic.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/humanizer_academic"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"rules" = "humanizer_academic/rules"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "rules", "tests", "README.md", "README.ar.md", "CHANGELOG.md", "CITATION.cff"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I"]
+ignore = ["E501", "E702", "B008", "UP007"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E701", "E741"]

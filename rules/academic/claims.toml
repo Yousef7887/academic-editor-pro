@@ -1,0 +1,44 @@
+# Strength of claims, attribution and inference. Always "review": the tool cannot know the design,
+# only point at wording the author should check against the evidence.
+
+[defaults]
+lang = "any"
+category = "claims"
+severity = "review"
+
+[[rule]]
+id = "CLAIM_EQUIVALENCE_FROM_NULL"
+message = "A non-significant result does not establish equivalence or absence of an effect."
+message_ar = "عدم الدلالة الإحصائية لا يُثبت التكافؤ ولا انعدام الأثر."
+flags = "i"
+pattern = '''ثبت تكافؤ|أثبتت? (?:الدراسة|النتائج) (?:عدم وجود|التكافؤ)|لا توجد أي فروق|\bproved equivalence\b|\bno difference whatsoever\b|\bthe groups were (?:equivalent|identical)\b|\bshowed no effect\b'''
+source = "APA JARS-Quant; equivalence requires an equivalence test."
+examples_bad = ["ثبت تكافؤ المجموعتين", "The groups were equivalent after the intervention."]
+examples_good = ["لم تظهر فروق دالة إحصائيًا", "No statistically significant difference was detected."]
+
+[[rule]]
+id = "CLAIM_OVERSTATEMENT"
+message = "Strong claim; check whether design and evidence support it."
+message_ar = "صياغة قاطعة؛ تحقق من أن التصميم والأدلة يدعمانها."
+flags = "i"
+pattern = '''أثبتت? (?:الدراسة|النتائج) (?:بشكل|بصورة) قاطع[ةا]?|أثبتت (?:الدراسة|النتائج) أن|بما لا يدع مجالًا للشك|\b(?:definitively|conclusively|undeniably) (?:proves?|shows?|demonstrates?)\b|\bproved effective for (?:everyone|all)\b|\bproves? that\b'''
+examples_bad = ["أثبتت الدراسة أن البرنامج فعال", "This definitively proves the model."]
+examples_good = ["تشير النتائج إلى أن البرنامج ارتبط بتحسن", "The results suggest the model fits."]
+
+[[rule]]
+id = "CLAIM_VAGUE_ATTRIBUTION"
+message = "Unattributed consensus; name the evidence."
+message_ar = "إحالة عامة إلى «الدراسات» أو «الخبراء» دون مصدر؛ اذكر الدليل."
+flags = "i"
+pattern = '''أجمع الخبراء|أثبتت الدراسات|أكدت جميع الدراسات|تشير الدراسات(?! (?:السابقة )?\()|\bexperts agree\b|\bstudies have shown\b(?!\s*\()|\bresearch (?:proves|has proven)\b|\bit is widely (?:known|accepted)\b'''
+examples_bad = ["Studies have shown that feedback helps.", "أكدت جميع الدراسات أهمية التغذية الراجعة"]
+examples_good = ["Studies have shown (Lee, 2021; Park, 2022) that feedback helps."]
+
+[[rule]]
+id = "CLAIM_FIRST_EVER"
+message = "Priority claim ('first study'); verify with a documented search."
+message_ar = "ادعاء الأسبقية («أول دراسة»)؛ يحتاج إلى بحث موثق يدعمه."
+flags = "i"
+pattern = '''أول دراسة|الدراسة الأولى من نوعها|لم يسبق لأي دراسة|\bthe first study to\b|\bno (?:previous|prior) stud(?:y|ies) ha(?:s|ve)\b'''
+examples_bad = ["تعد هذه أول دراسة تتناول", "This is the first study to examine"]
+examples_good = ["لم نعثر، في حدود ما اطلعنا عليه، على دراسة تتناول"]

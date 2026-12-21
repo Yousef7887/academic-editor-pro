@@ -1,0 +1,99 @@
+# English grammar heuristics. Narrow patterns with explicit exceptions; no vocabulary blacklist.
+
+[defaults]
+lang = "en"
+category = "grammar"
+
+[[rule]]
+id = "EN_AGREEMENT_PLURAL_SUBJECT"
+severity = "error"
+flags = "i"
+message = "Plural subject with a singular verb."
+pattern = '''\b(?:the\s+)?(?:results|findings|participants|students|teachers|studies|analyses|scores|items|respondents)\s+(?:shows|indicates|suggests|demonstrates|reveals|was|has)\b'''
+source = "Subject-verb agreement (APA 7, sec. 4.6)."
+examples_bad = ["The results shows a difference.", "The findings indicates a trend.", "Participants was assigned randomly."]
+examples_good = ["The results show a difference.", "The finding indicates a trend."]
+
+[[rule]]
+id = "EN_AGREEMENT_SINGULAR_SUBJECT"
+severity = "error"
+flags = "i"
+message = "Singular subject with a plural verb."
+pattern = '''\bthe\s+(?:study|analysis|sample|model|intervention|instrument|questionnaire|scale)\s+(?:were|have\s+(?:been\s+)?(?:shown|found)|show|indicate|suggest|reveal|demonstrate)\b'''
+examples_bad = ["The study were conducted in 2023.", "The analysis show a trend."]
+examples_good = ["The study was conducted in 2023.", "The analyses show a trend."]
+
+[[rule]]
+id = "EN_EACH_OF_PLURAL_VERB"
+severity = "error"
+flags = "i"
+message = "'Each of the ...' takes a singular verb."
+pattern = '''\beach\s+of\s+the\s+\w+s\s+(?:were|are|have)\b'''
+examples_bad = ["Each of the participants were interviewed."]
+examples_good = ["Each of the participants was interviewed."]
+
+[[rule]]
+id = "EN_DATA_SINGULAR"
+severity = "variant"
+flags = "i"
+message = "APA treats 'data' as plural ('data are'); singular use is common elsewhere. Keep one usage."
+pattern = '''\b(?:the\s+)?data\s+(?:is|was|shows|indicates|suggests)\b'''
+source = "APA 7 treats data as a plural noun."
+examples_bad = ["The data is normally distributed."]
+examples_good = ["The data are normally distributed."]
+
+[[rule]]
+id = "EN_ARTICLE_A_VOWEL"
+severity = "review"
+message = "'a' before a word that starts with a vowel sound usually becomes 'an'."
+pattern = '''\b[Aa]\s+(?!(?:uni|use|usu|uti|Euro|eu|one|once|ewe|ufo|ure|uro|utop|ubiq|uk\b))(?=[aeiouAEIOU][a-z])'''
+source = "Article choice follows pronunciation, not spelling."
+examples_bad = ["a analysis of variance", "a important finding"]
+examples_good = ["an analysis of variance", "a university sample", "a one-way ANOVA", "a user study", "a European cohort"]
+
+[[rule]]
+id = "EN_ARTICLE_AN_CONSONANT"
+severity = "review"
+message = "'an' before a word that starts with a consonant sound usually becomes 'a'."
+pattern = '''\b[Aa]n\s+(?!(?:hour|honest|honou?r|heir|herb))(?=[bcdfgjklmnpqrstvwxyz][a-z])'''
+source = "Article choice follows pronunciation, not spelling."
+examples_bad = ["an significant effect", "an questionnaire"]
+examples_good = ["a significant effect", "an hour", "an honest answer", "an SD of 1.2", "an MRI scan"]
+
+[[rule]]
+id = "EN_COULD_OF"
+severity = "error"
+flags = "i"
+message = "'could/should/would of' should be 'could/should/would have'."
+pattern = '''\b(?:could|should|would|might|must)\s+of\b'''
+examples_bad = ["They could of declined."]
+examples_good = ["They could have declined.", "a sample of students"]
+
+[[rule]]
+id = "EN_IRREGARDLESS"
+severity = "error"
+flags = "i"
+message = "Nonstandard; use 'regardless'."
+pattern = '''\birregardless\b'''
+suggest = ["regardless"]
+examples_bad = ["irregardless of the condition"]
+examples_good = ["regardless of the condition"]
+
+[[rule]]
+id = "EN_LESS_COUNTABLE"
+severity = "style"
+flags = "i"
+message = "With countable plurals, formal usage prefers 'fewer'."
+pattern = '''\bless\s+(?:participants|students|teachers|studies|items|people|errors|words|sessions|responses)\b'''
+suggest = ["fewer"]
+examples_bad = ["less participants completed the survey"]
+examples_good = ["fewer participants completed the survey", "less time"]
+
+[[rule]]
+id = "EN_AMOUNT_COUNTABLE"
+severity = "style"
+flags = "i"
+message = "Use 'number of' with countable nouns."
+pattern = '''\bamount\s+of\s+(?:participants|students|teachers|studies|items|people|errors|sessions|responses)\b'''
+examples_bad = ["the amount of participants"]
+examples_good = ["the number of participants", "the amount of time"]

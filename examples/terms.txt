@@ -1,0 +1,3 @@
+# One protected term per line
+intervention group
+comparison group

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Academic Editor Pro | المحرّر الأكاديمي (formerly Humanizer Academic Pro)"
+abstract: >-
+  Local, advisory review of Arabic and English academic writing: language checks,
+  APA 7 mechanics, statistical consistency, research-integrity comparison of original
+  and edited manuscripts, and an optional author voice profile.
+type: software
+license: Apache-2.0
+authors:
+  - given-names: Yousef
+    family-names: Al Mamari
+version: 3.0.0rc1
+repository-code: "https://github.com/Yousef7887/academic-editor-pro"
+keywords:
+  - Arabic
+  - academic writing
+  - APA 7
+  - research integrity
+  - statistical consistency
+  - editing

@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Personal data never belongs in the repository
+voice-profile*.json
+voice*.json
+*.voice.json
+samples/
+author-samples/
+*.profile.json
+private/
+manuscripts/

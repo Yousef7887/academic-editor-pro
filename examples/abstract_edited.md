@@ -1,0 +1,1 @@
+The intervention group scored higher (M = 3.20, SD = 0.71) than the comparison group (M = 4.10, SD = 0.62), t(58) = 5.21, p < .01. These gains reflect the longer exposure. Attendance changed (Lee, 2019).

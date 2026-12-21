@@ -1,0 +1,75 @@
+# Arabic grammar heuristics (النحو)
+# Unvocalised text does not reveal case endings reliably, so these rules are deliberately
+# narrow and default to "review": they point at a likely problem; the author decides.
+
+[defaults]
+lang = "ar"
+category = "grammar"
+severity = "review"
+
+[[rule]]
+id = "AR_KANA_NOUN_CASE"
+message = "The subject (ism) of kana and its sisters is nominative; a sound plural or dual here should end in -un/-an."
+message_ar = "اسم «كان» وأخواتها مرفوع؛ فجمع المذكر السالم يُرفع بالواو والمثنى بالألف (كان المتدربون، كانت المجموعتان)."
+pattern = '''(?<![\w])[وف]?(?:كان|كانت|أصبح|أصبحت|ليس|ليست|ظل|ظلت|صار|صارت|ما زال|مازال|لا يزال|لا تزال|مايزال)\s+(?P<w>ال(?:م[\u0621-\u064a](?!ا)[\u0621-\u064a]{2,6}ين|م[\u0621-\u064a]ا[\u0621-\u064a]{2}ين|[\u0621-\u064a]ا[\u0621-\u064a]{2}ين|[\u0621-\u064a]{3,}تين))(?![\w])'''
+source = "باب كان وأخواتها: رفع الاسم ونصب الخبر؛ علامات إعراب جمع المذكر السالم والمثنى."
+examples_bad = ["وكان المتدربين ملتزمين.", "كان المتدربين ملتزمين.", "كانت المجموعتين متكافئتين.", "أصبح المشاركين أكثر دقة."]
+examples_good = ["كان المتدربون ملتزمين.", "كانت المجموعتان متكافئتين.", "كان التمرين قصيرًا.", "كان الميادين"]
+
+[[rule]]
+id = "AR_INNA_NOUN_CASE"
+message = "The noun after inna and its sisters is accusative; a sound plural or dual here should end in -in/-ayn."
+message_ar = "اسم «إنّ» وأخواتها منصوب؛ فجمع المذكر السالم يُنصب بالياء والمثنى بالياء (إن المعلمين، إن المجموعتين)."
+pattern = '''(?<![\w])[وف]?(?:إن|إنّ|أن|أنّ|لكن|لكنّ|لعل|كأن)\s+(?P<w>ال(?:م[\u0621-\u064a](?!ا)[\u0621-\u064a]{2,6}ون|م[\u0621-\u064a]ا[\u0621-\u064a]{2}ون|[\u0621-\u064a]ا[\u0621-\u064a]{2}ون|[\u0621-\u064a]{3,}تان))(?![\w])'''
+source = "باب إنّ وأخواتها: نصب الاسم ورفع الخبر."
+examples_bad = ["أشارت النتائج إلى أن المعلمون يفضلون", "إن المجموعتان متكافئتان"]
+examples_good = ["أشارت النتائج إلى أن المعلمين يفضلون", "إن المضمون واضح", "إن القانون واضح"]
+
+[[rule]]
+id = "AR_JARR_NOUN_CASE"
+message = "A noun after a preposition is genitive; a sound masculine plural should end in -in."
+message_ar = "الاسم المجرور بحرف الجر يُجر جمعُ المذكر السالم منه بالياء (من المشاركين، لدى المعلمين)."
+pattern = '''(?<![\w])[وف]?(?:في|من|إلى|على|عن|مع|لدى|بين|عند)\s+(?P<w>ال(?:م[\u0621-\u064a](?!ا)[\u0621-\u064a]{2,6}|م[\u0621-\u064a]ا[\u0621-\u064a]{2}|[\u0621-\u064a]ا[\u0621-\u064a]{2})ون)(?![\w])'''
+source = "حروف الجر وعلامات جر جمع المذكر السالم."
+examples_bad = ["لدى المعلمون خبرة", "بين المشاركون"]
+examples_good = ["لدى المعلمين خبرة", "بين المشاركين", "في المضمون", "في القانون"]
+
+[[rule]]
+id = "AR_VERB_FIVE_FORMS"
+message = "After lam/lan/an/kay the five verbs drop the final nun."
+message_ar = "الأفعال الخمسة تُجزم أو تُنصب بحذف النون بعد لم ولن وأن وكي وحتى (لم يستطيعوا، لن يتمكنوا)."
+pattern = '''(?<![\w])[وف]?(?:لم|لن|أن|كي|لكي|حتى)\s+(?P<w>[يت][\u0621-\u064a]{2,}ون)(?![\w])'''
+exceptions = ["يكون","تكون","يهون","تهون","يصون","تصون","يخون","تخون","يدون","تدون","يلون","تلون","يعاون","تعاون","يتعاون","تتعاون","يتلون","يمون","يعون","يحنون","تحنون"]
+source = "إعراب الأفعال الخمسة: الجزم والنصب بحذف النون."
+examples_bad = ["ولم يستطيعون الإجابة", "لم يستطيعون الإجابة", "لن يتمكنون من ذلك"]
+examples_good = ["لم يستطيعوا الإجابة", "لن يكون الأثر كبيرًا", "يستطيعون الإجابة", "أن يتعاون الفريق"]
+
+[[rule]]
+id = "AR_SAWFA_LAN"
+severity = "error"
+message = "'sawfa' is not combined with 'lan'; use 'lan' alone for future negation."
+message_ar = "لا يجتمع «سوف» و«لن»؛ يُنفى المستقبل بـ«لن» وحدها (لن يؤثر)."
+pattern = '''(?<![\w])(?P<pre>[وف]?)سوف\s+(?P<w>لن)(?![\w])'''
+suggest = { "لن" = "لن" }  # the captured connector (pre) is kept: ولن، فلن
+source = "حروف الاستقبال والنفي."
+examples_bad = ["سوف لن يؤثر ذلك", "وسوف لن يؤثر ذلك", "فسوف لن يؤثر ذلك"]
+examples_good = ["لن يؤثر ذلك", "ولن يؤثر ذلك", "فلن يؤثر ذلك", "سوف يؤثر ذلك"]
+
+[[rule]]
+id = "AR_KULLAMA_REPEAT"
+message = "'kullama' is normally not repeated in the answer clause."
+message_ar = "«كلما» لا تُكرر في جواب الشرط عند جمهور النحاة: «كلما زاد التدريب ارتفع الأداء»."
+pattern = '''(?<![\w])[وف]?كلما[^.؟!\n]{1,150}?\s(?:و)?كلما(?![\w])'''
+source = "أسلوب الشرط بـ«كلما»."
+examples_bad = ["كلما زاد التدريب كلما ارتفع الأداء"]
+examples_good = ["كلما زاد التدريب ارتفع الأداء"]
+
+[[rule]]
+id = "AR_ADAD_REVIEW"
+severity = "review"
+message = "Numbers 3-10 written as words take the opposite gender of the singular counted noun; check agreement."
+message_ar = "العدد من ثلاثة إلى عشرة يخالف المعدود (المفرد) في التذكير والتأنيث: ثلاثة طلاب، ثلاث طالبات. تحقق من المطابقة."
+pattern = '''(?<![\w])(?:ثلاث|أربع|خمس|ست|سبع|ثماني|تسع|عشر)\s+(?:طلاب|معلمين|مشاركين|باحثين|أسئلة|مجالات|محاور|أبعاد|أسابيع|فصول|دروس)(?![\w])'''
+source = "باب العدد والمعدود."
+examples_bad = ["تكونت الأداة من خمس محاور", "استمر البرنامج ست أسابيع"]
+examples_good = ["تكونت الأداة من خمسة محاور", "استمر البرنامج ستة أسابيع", "ثلاث طالبات"]

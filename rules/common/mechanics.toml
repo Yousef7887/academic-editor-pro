@@ -1,0 +1,25 @@
+# Language-independent mechanics.
+
+[defaults]
+lang = "any"
+category = "mechanics"
+severity = "style"
+
+[[rule]]
+id = "COMMON_REPEATED_WORD"
+severity = "review"
+message = "Repeated word; delete one unless the repetition is intended."
+message_ar = "كلمة مكررة متتالية؛ احذف إحداهما ما لم يكن التكرار مقصودًا."
+flags = "i"
+pattern = '''(?<![\w])(?P<w>[\w\u0621-\u064a]{2,})\s+(?P=w)(?![\w])'''
+exceptions = ["that that", "had had", "جدا جدا"]
+examples_bad = ["the the sample", "في في الدراسة"]
+examples_good = ["the sample", "had had"]
+
+[[rule]]
+id = "COMMON_DOUBLE_SPACE"
+message = "Double space inside a line."
+message_ar = "فراغان متتاليان داخل السطر."
+pattern = '''(?<=\S)  +(?=\S)'''
+examples_bad = ["the  sample"]
+examples_good = ["the sample"]

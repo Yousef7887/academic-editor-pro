@@ -1,0 +1,74 @@
+# Statistical reporting format (APA 7, ch. 6). These rules read only the text; they never
+# change a value. Numerical consistency (recomputing p) is done in engines/statistics.py.
+# NOTE: statistic spans are protected from language rules but are scanned by these rules.
+
+[defaults]
+lang = "any"
+category = "statistics"
+scan_protected = true
+
+[[rule]]
+id = "STAT_P_ZERO"
+severity = "error"
+message = "A p value cannot be exactly zero; report p < .001."
+message_ar = "قيمة p لا تساوي صفرًا؛ تُكتب p < .001."
+pattern = '''\bp\s*=\s*0?\.0{3,}\b'''
+source = "APA 7, sec. 6.36."
+examples_bad = ["p = .000", "p = 0.000"]
+examples_good = ["p < .001", "p = .003"]
+
+[[rule]]
+id = "STAT_LEADING_ZERO"
+severity = "style"
+message = "APA omits the leading zero for statistics that cannot exceed 1 (p, r, alpha, proportions)."
+message_ar = "لا يُكتب الصفر قبل الفاصلة العشرية في القيم التي لا تتجاوز 1 (p وr وألفا) وفق APA."
+pattern = '''(?<![\w])(?:p|r|α|Cronbach['’]s\s+α|ICC|R2|R²|η2|η²|ηp2)\s*(?:\(\d+\))?\s*[=<>]\s*[-−]?0\.\d+'''
+source = "APA 7, sec. 6.36."
+examples_bad = ["p = 0.032", "r = 0.45", "α = 0.89"]
+examples_good = ["p = .032", "r = .45", "M = 0.45"]
+
+[[rule]]
+id = "STAT_OUT_OF_RANGE_P"
+severity = "error"
+message = "A p value must lie between 0 and 1."
+message_ar = "قيمة p يجب أن تقع بين 0 و1."
+pattern = '''(?<![\w])p\s*[=<>]\s*(?:[1-9]\d*\.\d*[1-9]|[2-9]|[1-9]\d+)(?![\d.])'''
+examples_bad = ["p = 1.3", "p = 5"]
+examples_good = ["p = .13", "p = 1"]
+
+[[rule]]
+id = "STAT_OUT_OF_RANGE_R"
+severity = "error"
+message = "A correlation coefficient must lie between -1 and 1."
+message_ar = "معامل الارتباط يقع بين -1 و1."
+pattern = '''(?<![\w])r\s*(?:\(\d+\))?\s*=\s*[-−]?(?:1\.\d*[1-9]|[2-9](?:\.\d+)?)'''
+examples_bad = ["r = 1.20", "r(40) = -1.5"]
+examples_good = ["r = .20", "r(40) = -.15"]
+
+[[rule]]
+id = "STAT_PERCENT_OVER_100"
+severity = "review"
+message = "A percentage above 100% is only valid for changes or ratios; check."
+message_ar = "نسبة مئوية تتجاوز 100٪ لا تصح إلا في نسب التغير؛ تحقق منها."
+pattern = '''(?<![\d.])(?:[1-9]\d{3,}|[2-9]\d{2}|1(?:0[1-9]|[1-9]\d))(?:\.\d+)?\s?[%٪]'''
+examples_bad = ["بلغت نسبة الموافقة 112%"]
+examples_good = ["بلغت نسبة الموافقة 87%", "100%"]
+
+[[rule]]
+id = "STAT_NEGATIVE_SD"
+severity = "error"
+message = "A standard deviation cannot be negative."
+message_ar = "الانحراف المعياري لا يكون سالبًا."
+pattern = '''(?<![\w])SD\s*=\s*[-−]\s*\d'''
+examples_bad = ["SD = -1.2"]
+examples_good = ["SD = 1.2"]
+
+[[rule]]
+id = "STAT_P_THRESHOLD_ONLY"
+severity = "variant"
+message = "APA prefers exact p values (e.g., p = .031) over thresholds, except p < .001."
+message_ar = "يفضّل APA ذكر قيمة p الدقيقة بدل العتبة (p < .05) إلا في p < .001."
+pattern = '''(?<![\w])p\s*[<>]\s*0?\.0[15](?!\d)'''
+source = "APA 7, sec. 6.36."
+examples_bad = ["p < .05", "p > .05"]
+examples_good = ["p = .031", "p < .001"]

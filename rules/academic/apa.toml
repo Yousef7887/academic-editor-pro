@@ -1,0 +1,61 @@
+# APA 7 citation and reporting mechanics. Institution guides override APA formatting choices.
+
+[defaults]
+lang = "any"
+category = "apa"
+severity = "style"
+
+[[rule]]
+id = "APA_ET_AL_PERIOD"
+severity = "error"
+message = "'et al.' needs a period after 'al' and none after 'et'."
+pattern = '''\bet\.\s*al\b\.?|\bet\s+al\b(?!\.)'''
+suggest = ["et al."]
+source = "APA 7, sec. 8.17."
+examples_bad = ["Smith et al (2020)", "Smith et. al. (2020)"]
+examples_good = ["Smith et al. (2020)"]
+
+[[rule]]
+id = "APA_CITATION_NO_COMMA"
+message = "Parenthetical citations separate author and year with a comma."
+pattern = '''\((?:[A-Z][A-Za-z'’-]+(?:\s(?:&|et al\.)\s?[A-Z]?[A-Za-z'’-]*)?)\s(?:19|20)\d{2}[a-z]?\)'''
+source = "APA 7, sec. 8.11."
+examples_bad = ["(Smith 2020)", "(Smith & Lee 2019)"]
+examples_good = ["(Smith, 2020)", "(Smith & Lee, 2019)"]
+
+[[rule]]
+id = "APA_AMPERSAND_NARRATIVE"
+message = "Narrative citations use 'and'; the ampersand belongs inside parentheses."
+pattern = '''\b[A-Z][A-Za-z'’-]+\s&\s[A-Z][A-Za-z'’-]+\s\((?:19|20)\d{2}[a-z]?\)'''
+source = "APA 7, sec. 8.17."
+examples_bad = ["Smith & Lee (2019) found"]
+examples_good = ["Smith and Lee (2019) found", "(Smith & Lee, 2019)"]
+
+[[rule]]
+id = "APA_AND_PARENTHETICAL"
+message = "Parenthetical citations use '&' between author names."
+pattern = '''\((?:[A-Z][A-Za-z'’-]+,\s)*[A-Z][A-Za-z'’-]+,?\sand\s[A-Z][A-Za-z'’-]+,\s(?:19|20)\d{2}[a-z]?\)'''
+source = "APA 7, sec. 8.17."
+examples_bad = ["(Smith and Lee, 2019)"]
+examples_good = ["(Smith & Lee, 2019)"]
+
+[[rule]]
+id = "APA_PLACEHOLDER"
+category = "completeness"
+severity = "review"
+flags = "i"
+message = "Unresolved placeholder."
+message_ar = "عنصر مؤقت لم يُستكمل (مرجع مطلوب، يُضاف لاحقًا)."
+pattern = '''\[(?:TODO|TBD|insert citation|citation needed|ref|مرجع مطلوب|يضاف لاحقًا|يُضاف لاحقًا)[^\]\n]*\]|\b(?:TBD|TODO|XXX)\b'''
+examples_bad = ["as shown before [insert citation].", "[مرجع مطلوب]"]
+examples_good = ["as shown before (Smith, 2020)."]
+
+[[rule]]
+id = "APA_TOOL_RESIDUE"
+category = "completeness"
+severity = "review"
+message = "Residue from an editing or chat tool (internal citation markup)."
+message_ar = "بقايا رموز داخلية من أداة تحرير أو محادثة."
+pattern = '''\b(?:oaicite|contentReference|turn\d+(?:search|file|news)\d+)\b|【\d+†[^】]*】|:contentReference\[[^\]]*\]'''
+examples_bad = ["text :contentReference[oaicite:2]{index=2}", "【4†source】"]
+examples_good = ["text (Smith, 2020)"]

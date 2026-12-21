@@ -1,0 +1,65 @@
+# English academic style. Words such as robust, significant, framework, enhance and delve are
+# NOT listed: legitimate academic vocabulary is never flagged for being common in generated text.
+
+[defaults]
+lang = "en"
+category = "style"
+severity = "style"
+flags = "i"
+
+[[rule]]
+id = "EN_WORDY_PHRASE"
+message = "Wordy phrase; a shorter form is usually clearer."
+pattern = '''\b(?:due to the fact that|in order to|at this point in time|in spite of the fact that|for the purpose of|it is important to note that|it should be noted that|it is worth noting that)\b'''
+source = "Concision: APA 7, sec. 4.4-4.5."
+examples_bad = ["It should be noted that the sample was small.", "due to the fact that"]
+examples_good = ["The sample was small.", "because"]
+
+[[rule]]
+id = "EN_FILLER_OPENING"
+message = "Formulaic phrase; check whether it adds information."
+pattern = '''\b(?:it goes without saying|in today['’]s (?:fast-paced|rapidly changing|modern) world|since the dawn of time|needless to say)\b'''
+examples_bad = ["In today's fast-paced world, feedback matters."]
+examples_good = ["Feedback matters for writing development."]
+
+[[rule]]
+id = "EN_VAGUE_THIS"
+message = "Bare 'This' + verb can leave the antecedent unclear; consider 'This result', 'This pattern' ..."
+flags = ""
+pattern = '''(?:^|(?<=[.!?]\s))This\s+(?:shows|suggests|indicates|means|demonstrates|implies)\b'''
+source = "APA 7, sec. 4.20 (pronoun antecedents)."
+examples_bad = ["Scores rose. This shows the effect."]
+examples_good = ["Scores rose. This pattern shows the effect."]
+
+[[rule]]
+id = "EN_CONTRACTION"
+message = "Contractions are uncommon in formal academic prose."
+pattern = '''\b(?:don't|doesn't|didn't|can't|won't|isn't|aren't|wasn't|weren't|it's|that's|there's|haven't|hasn't|shouldn't|wouldn't|couldn't)\b'''
+examples_bad = ["The effect wasn't significant."]
+examples_good = ["The effect was not significant."]
+
+[[rule]]
+id = "EN_NUMBER_SENTENCE_START"
+message = "APA spells out a number that begins a sentence, or rephrases."
+flags = ""
+pattern = '''(?:^|(?<=[.!?]\s))\d+\s+[a-z]'''
+source = "APA 7, sec. 6.33."
+examples_bad = ["Results were mixed. 45 students agreed."]
+examples_good = ["Results were mixed. Forty-five students agreed."]
+
+[[rule]]
+id = "EN_COMPRISED_OF"
+severity = "variant"
+message = "'comprised of' is common but criticised; 'composed of' or 'comprised' avoids the debate."
+pattern = '''\bcomprised\s+of\b'''
+examples_bad = ["The sample was comprised of 40 adults."]
+examples_good = ["The sample comprised 40 adults."]
+
+[[rule]]
+id = "EN_SPACE_BEFORE_PUNCT"
+category = "punctuation"
+flags = ""
+message = "No space before English punctuation."
+pattern = '''(?<=[A-Za-z]) +(?=[,;:!?](?:\s|$))|(?<=[A-Za-z]) +(?=\.(?:\s|$))'''
+examples_bad = ["The sample was small , but valid."]
+examples_good = ["The sample was small, but valid."]

@@ -1,0 +1,22 @@
+{"id": "in01", "original": "The experimental group scored higher (M = 4.10, SD = 0.62) than the control group (M = 3.20, SD = 0.71).", "edited": "The experimental group scored higher (M = 4.10, SD = 0.62) than the control group (M = 3.20, SD = 0.71).", "expected": []}
+{"id": "in02", "original": "The experimental group scored higher (M = 4.10, SD = 0.62) than the control group (M = 3.20, SD = 0.71).", "edited": "The experimental group scored higher (M = 4.01, SD = 0.62) than the control group (M = 3.20, SD = 0.71).", "expected": ["number", "statistic"]}
+{"id": "in03", "original": "The effect was significant, p < .05.", "edited": "The effect was significant, p < .01.", "expected": ["number", "statistic"]}
+{"id": "in04", "original": "The program did not improve attendance.", "edited": "The program improved attendance.", "expected": ["negation"]}
+{"id": "in05", "original": "These gains may reflect the longer exposure.", "edited": "These gains reflect the longer exposure.", "expected": ["hedging"]}
+{"id": "in06", "original": "Feedback frequency was associated with revision quality.", "edited": "Feedback frequency led to better revision quality.", "expected": ["causal", "direction"]}
+{"id": "in07", "original": "Anxiety scores increased after the course.", "edited": "Anxiety scores decreased after the course.", "expected": ["direction"]}
+{"id": "in08", "original": "Some students preferred written feedback.", "edited": "All students preferred written feedback.", "expected": ["scope"]}
+{"id": "in09", "original": "This agrees with prior work (Lee, 2019).", "edited": "This agrees with prior work (Lee, 2021).", "expected": ["citation", "number"]}
+{"id": "in10", "original": "One teacher said, “feedback felt personal and timely.”", "edited": "One teacher said, “feedback felt personal.”", "expected": ["quote"]}
+{"id": "in11", "original": "لم يختلف أداء المجموعتين في القياس القبلي.", "edited": "اختلف أداء المجموعتين في القياس القبلي.", "expected": ["negation"]}
+{"id": "in12", "original": "قد يعزى ذلك إلى قصر مدة التطبيق.", "edited": "يعزى ذلك إلى قصر مدة التطبيق.", "expected": ["hedging"]}
+{"id": "in13", "original": "لوحظ ارتفاع في متوسط الدرجات.", "edited": "لوحظ انخفاض في متوسط الدرجات.", "expected": ["direction"]}
+{"id": "in14", "original": "أجرى الباحث المقابلات بعد انتهاء البرنامج مباشرة.", "edited": "أجرى الباحث المقابلات فور انتهاء البرنامج.", "expected": []}
+{"id": "in15", "original": "In order to examine the hypothesis, we ran a mixed model.", "edited": "To examine the hypothesis, we ran a mixed model.", "expected": []}
+{"id": "in16", "original": "The experimental group scored higher (M = 4.10, SD = 0.62) than the control group (M = 3.20, SD = 0.71).", "edited": "The experimental group scored higher (M = 3.20, SD = 0.71) than the control group (M = 4.10, SD = 0.62).", "expected": ["value_order"]}
+{"id": "in17", "original": "Table 2 reports the item statistics.", "edited": "Table 3 reports the item statistics.", "expected": ["table_figure", "number"]}
+{"id": "in18", "original": "بلغ عدد المشاركين ٤٥ مشاركًا.", "edited": "بلغ عدد المشاركين 45 مشاركًا.", "expected": ["number_format"]}
+{"id": "in19", "original": "Attrition was low. Five participants (8%) withdrew. Analyses used all data.", "edited": "Attrition was low. Analyses used all data.", "expected": ["sentence_removed"]}
+{"id": "in20", "original": "Group A had 12 errors. Group B had 30 errors.", "edited": "Group A had 30 errors. Group B had 12 errors.", "expected": ["number", "value_moved"]}
+{"id": "in21", "original": "The difference was significant.", "edited": "The difference was highly significant.", "expected": ["GAP_INTENSITY"]}
+{"id": "in22", "original": "Teachers rated the tool as useful.", "edited": "Students rated the tool as useful.", "expected": ["GAP_AGENT_SWAP"]}

@@ -1,0 +1,105 @@
+# Arabic academic style and punctuation (الأسلوب والترقيم)
+# None of these is an error by itself. Legitimate expressions such as حيث، إذ، كما، مما، تم،
+# في ضوء are intentionally NOT listed: the tool does not blacklist ordinary Arabic.
+
+[defaults]
+lang = "ar"
+category = "style"
+severity = "style"
+
+[[rule]]
+id = "AR_FILLER_OPENING"
+message = "Formulaic phrase; check whether it adds information."
+message_ar = "عبارة إنشائية؛ راجع حاجة السياق إليها، فهي ليست خطأً بذاتها."
+pattern = '''في عالمنا اليوم|في عالم اليوم|لا يخفى على أحد|مما لا شك فيه|على أكمل وجه|غني عن البيان|في هذا العصر المتسارع'''
+examples_bad = ["مما لا شك فيه أن التقنية مهمة."]
+examples_good = ["تؤدي التقنية دورًا في التعليم."]
+
+[[rule]]
+id = "AR_QAMA_BI"
+message = "'qama bi + verbal noun' can usually be replaced by the verb itself."
+message_ar = "تركيب «قام بـ + مصدر» يمكن غالبًا الاستغناء عنه بالفعل مباشرة (قام الباحث بتحليل ← حلّل الباحث)."
+pattern = '''(?<![\w])[وف]?(?:قام|قامت|يقوم|تقوم|قاموا)\s+(?:\S+\s+)?ب(?:عمل|إجراء|اجراء|تطبيق|تحليل|دراسة|استخدام|تصميم|بناء|إعداد)(?![\w])'''
+examples_bad = ["قام الباحث بتحليل البيانات", "قام بإجراء المقابلات"]
+examples_good = ["حلّل الباحث البيانات"]
+
+[[rule]]
+id = "AR_PASSIVE_AGENT_MIN_QIBAL"
+message = "'min qibal' after a passive often mirrors English 'by'; name the agent as subject if it matters."
+message_ar = "«من قِبل» بعد المبني للمجهول قد تكون ترجمة حرفية لـ by؛ إن كان الفاعل مهمًا فاجعله فاعلًا صريحًا."
+pattern = '''تم[^.\n،]{1,60}?\sمن\s+قبل\s+ال'''
+examples_bad = ["تم تحليل البيانات من قبل الباحث"]
+examples_good = ["حلّل الباحث البيانات", "تم تحليل البيانات كما ذُكر من قبل"]
+
+[[rule]]
+id = "AR_BIRRAGHM_ILLA"
+message = "'birraghm min ... illa anna' is a debated construction; many editors prefer 'wa-ma'a dhalika' or restructuring."
+message_ar = "الجمع بين «بالرغم من» و«إلا أن» تركيب مختلف فيه؛ يُفضّل كثير من المحررين «ومع ذلك» أو إعادة البناء."
+pattern = '''(?:بالرغم|على الرغم|رغم)\s+من[^.\n]{1,120}?إلا\s+أن'''
+examples_bad = ["بالرغم من صغر العينة إلا أن النتائج متسقة"]
+examples_good = ["على الرغم من صغر العينة، جاءت النتائج متسقة"]
+
+[[rule]]
+id = "AR_KAMA_WA_ANNA"
+message = "'kama wa-anna' adds a redundant conjunction."
+message_ar = "«كما وأن» فيها واو زائدة؛ يكفي «كما أن»."
+pattern = '''كما\s+وأن'''
+suggest = ["كما أن"]
+examples_bad = ["كما وأن النتائج"]
+examples_good = ["كما أن النتائج"]
+
+[[rule]]
+id = "AR_DEBATED_USAGE"
+severity = "variant"
+message = "Usage debated by purists but widely accepted in modern academic Arabic."
+message_ar = "استعمال اعترض عليه بعض اللغويين وأجازته مجامع وكتّاب معاصرون (يُعتبر بمعنى يُعدّ، يتواجد بمعنى يوجد، يلعب دورًا). ليس خطأً؛ اتبع دليل المؤسسة."
+pattern = '''(?<![\w])(?:تعتبر|يعتبر|يتواجد|تتواجد|[يت]لعب\s+(?:\S+\s+)?دور(?:ًا|اً|ا)?)(?![\w])'''
+examples_bad = ["تعتبر الدافعية عاملًا مهمًا", "يلعب المعلم دورًا"]
+examples_good = ["تُعدّ الدافعية عاملًا مهمًا", "يؤدي المعلم دورًا"]
+
+[[rule]]
+id = "AR_PUNCT_SPACE_BEFORE"
+category = "punctuation"
+message = "No space before Arabic punctuation."
+message_ar = "لا يُترك فراغ قبل علامة الترقيم، ويُترك بعدها."
+pattern = ''' +(?=[،؛؟])'''
+examples_bad = ["أجريت الدراسة ، ثم حُللت النتائج"]
+examples_good = ["أجريت الدراسة، ثم حُللت النتائج"]
+
+[[rule]]
+id = "AR_PUNCT_SPACE_AFTER"
+category = "punctuation"
+message = "Add a space after the Arabic comma or semicolon."
+message_ar = "يُترك فراغ بعد الفاصلة والفاصلة المنقوطة العربيتين."
+pattern = '''[،؛](?=[\u0621-\u064a])'''
+examples_bad = ["الأولى،والثانية"]
+examples_good = ["الأولى، والثانية"]
+
+[[rule]]
+id = "AR_LATIN_COMMA"
+category = "punctuation"
+message = "Latin comma between Arabic words; the Arabic comma (،) is usual in Arabic prose."
+message_ar = "فاصلة لاتينية بين كلمتين عربيتين؛ المعتاد في السرد العربي الفاصلة العربية (،)."
+pattern = '''(?<=[\u0621-\u064a]) ?,(?= ?[\u0621-\u064a])'''
+suggest = ["،"]
+examples_bad = ["الطلاب, والمعلمون"]
+examples_good = ["الطلاب، والمعلمون", "Smith, 2020"]
+
+[[rule]]
+id = "AR_LATIN_QMARK"
+category = "punctuation"
+message = "Latin question mark after Arabic text; use ؟"
+message_ar = "علامة استفهام لاتينية بعد نص عربي؛ استخدم «؟»."
+pattern = '''(?<=[\u0621-\u064a]) ?\?'''
+suggest = ["؟"]
+examples_bad = ["ما أثر البرنامج?"]
+examples_good = ["ما أثر البرنامج؟"]
+
+[[rule]]
+id = "AR_TATWEEL"
+category = "typography"
+message = "Tatweel (kashida) is decorative and can break search and alignment in academic text."
+message_ar = "حرف التطويل (ـ) زخرفي، وقد يُفسد البحث في النص ومحاذاته في الرسائل العلمية."
+pattern = '''[\u0621-\u064a]\u0640+[\u0621-\u064a]'''
+examples_bad = ["الدراســـة"]
+examples_good = ["الدراسة"]
